@@ -1,7 +1,9 @@
 #!/bin/bash
 
 DIR=$(cd "$(dirname "$0")" && pwd)
-COLOR="lightblue"
+FICHERO="$DIR/colores.txt"
+COLOR=$(cat "$FICHERO")
+
 
 mkdir -p "$DIR/web"
 cat > "$DIR/web/index.html" <<EOF
@@ -18,3 +20,4 @@ cat > "$DIR/web/index.html" <<EOF
 </html>
 EOF
 echo "Página generada en color $COLOR"
+
